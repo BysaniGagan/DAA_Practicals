@@ -1,0 +1,61 @@
+#include <iostream>
+using namespace std;
+
+int n, cost[10][10], visited[10] = {0};
+int minCost = 99999;
+
+void tsp(int city, int count, int totalCost) {
+    if (count == n && cost[city][0] != 0) {
+        int finalCost = totalCost + cost[city][0];
+
+        if (finalCost < minCost)
+            minCost = finalCost;
+
+        return;
+    }
+
+    for (int i = 0; i < n; i++) {
+        if (!visited[i] && cost[city][i] != 0) {
+            visited[i] = 1;
+
+            tsp(i, count + 1, totalCost + cost[city][i]);
+
+            visited[i] = 0;
+        }
+    }
+}
+
+int main() {
+    cout << "Enter number of cities: ";
+    cin >> n;
+
+    cout << "Enter cost matrix:\n";
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++) {
+            cin >> cost[i][j];
+        }
+    }
+
+    visited[0] = 1;
+    tsp(0, 1, 0);
+
+    cout << "Minimum travelling cost: " << minCost;
+
+    return 0;
+}
+
+Sample Input
+4
+0 10 15 20
+10 0 35 25
+15 35 0 30
+20 25 30 0
+
+
+Sample Output
+Minimum travelling cost: 80
+
+
+Complexity
+- Time Complexity: O(n!)
+- Space Complexity: O(n)
